@@ -1,0 +1,531 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wise Dentist - Juhu | Bespoke Smile Design</title>
+    
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FAF8F5',
+                        obsidian: '#14181A',
+                        gold: '#C6A46C',
+                        stoneWarm: '#F2EFE9',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body { 
+            -webkit-font-smoothing: antialiased; 
+            -moz-osx-font-smoothing: grayscale; 
+            overflow-x: hidden;
+        }
+        
+        ::selection { background: #C6A46C; color: #14181A; }
+        
+        /* Subtle Reveal Animations */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(30px); 
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); 
+        }
+        .reveal.active { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+        
+        /* Architectural Form Inputs */
+        .lux-input {
+            @apply w-full bg-transparent border-b border-obsidian/20 py-3 px-0 text-obsidian font-sans font-light text-sm focus:outline-none focus:border-gold transition-colors placeholder-obsidian/40 rounded-none;
+        }
+        .lux-select {
+            @apply w-full bg-transparent border-b border-obsidian/20 py-3 px-0 text-obsidian font-sans font-light text-sm focus:outline-none focus:border-gold transition-colors appearance-none cursor-pointer rounded-none;
+        }
+        
+        /* Hero Editorial Gradient Overlay */
+        .hero-overlay {
+            background: linear-gradient(90deg, #FAF8F5 0%, #FAF8F5 32%, rgba(250, 248, 245, 0.85) 55%, rgba(250, 248, 245, 0) 100%);
+        }
+        @media (max-width: 768px) {
+            .hero-overlay {
+                background: linear-gradient(180deg, rgba(250, 248, 245, 0.6) 0%, rgba(250, 248, 245, 0.95) 55%, #FAF8F5 100%);
+            }
+        }
+
+        /* Bespoke Button Styles */
+        .btn-primary { @apply bg-obsidian text-alabaster hover:bg-gold hover:text-obsidian transition-all duration-500 uppercase tracking-[0.15em] text-[11px] font-semibold py-4 px-8 rounded-none; }
+        .btn-outline { @apply border border-obsidian text-obsidian hover:bg-obsidian hover:text-alabaster transition-all duration-500 uppercase tracking-[0.15em] text-[11px] font-semibold py-4 px-8 rounded-none; }
+    </style>
+</head>
+<body class="bg-alabaster text-obsidian font-sans font-light pb-16 md:pb-0">
+
+    <!-- 1. STICKY NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 bg-alabaster/90 backdrop-blur-md border-b border-gold/20 transition-all duration-300" id="navbar">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <!-- Wordmark -->
+            <a href="#" class="flex flex-col group">
+                <span class="font-serif text-2xl font-semibold tracking-wide text-obsidian leading-none group-hover:text-gold transition-colors">WISE DENTIST</span>
+                <span class="font-sans text-[9px] tracking-[0.3em] text-gold mt-1 uppercase font-medium">Juhu</span>
+            </a>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center space-x-8 lg:space-x-10">
+                <a href="#smile-design" class="text-[10px] uppercase tracking-[0.15em] text-obsidian/80 hover:text-gold transition-colors font-medium">Smile Design</a>
+                <a href="#treatments" class="text-[10px] uppercase tracking-[0.15em] text-obsidian/80 hover:text-gold transition-colors font-medium">Treatments</a>
+                <a href="#doctor" class="text-[10px] uppercase tracking-[0.15em] text-obsidian/80 hover:text-gold transition-colors font-medium">Dr. Ravi Pandey</a>
+                <a href="#reviews" class="text-[10px] uppercase tracking-[0.15em] text-obsidian/80 hover:text-gold transition-colors font-medium">Reviews</a>
+                <a href="#visit" class="text-[10px] uppercase tracking-[0.15em] text-obsidian/80 hover:text-gold transition-colors font-medium">Visit Us</a>
+            </div>
+
+            <!-- Desktop CTA -->
+            <div class="hidden md:block">
+                <a href="#visit" class="btn-primary block">Book Consultation</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="md:hidden text-obsidian focus:outline-none p-2" id="mobile-menu-btn" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="w-6 h-6 stroke-[1.5]"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div class="hidden md:hidden absolute top-20 left-0 w-full bg-alabaster border-b border-gold/20 shadow-xl" id="mobile-menu">
+            <div class="flex flex-col py-6 px-6 space-y-5">
+                <a href="#smile-design" class="mobile-link text-xs uppercase tracking-[0.15em] text-obsidian border-b border-obsidian/5 pb-3 font-medium">Smile Design</a>
+                <a href="#treatments" class="mobile-link text-xs uppercase tracking-[0.15em] text-obsidian border-b border-obsidian/5 pb-3 font-medium">Treatments</a>
+                <a href="#doctor" class="mobile-link text-xs uppercase tracking-[0.15em] text-obsidian border-b border-obsidian/5 pb-3 font-medium">Dr. Ravi Pandey</a>
+                <a href="#reviews" class="mobile-link text-xs uppercase tracking-[0.15em] text-obsidian border-b border-obsidian/5 pb-3 font-medium">Reviews</a>
+                <a href="#visit" class="mobile-link text-xs uppercase tracking-[0.15em] text-obsidian border-b border-obsidian/5 pb-3 font-medium">Visit Us</a>
+                <a href="#visit" class="btn-primary text-center mt-2 block">Book Consultation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <section id="smile-design" class="relative min-h-[95vh] flex flex-col justify-center pt-32 pb-12 overflow-hidden">
+        <!-- Architectural Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=2000" alt="Minimalist Luxury Clinic Interior" class="w-full h-full object-cover object-right">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 w-full flex-grow flex items-center">
+            <div class="max-w-3xl reveal">
+                <p class="text-gold font-semibold text-[10px] md:text-xs uppercase tracking-[0.25em] mb-6 flex items-center gap-3">
+                    <span class="w-8 h-[1px] bg-gold"></span>
+                    Juhu Tara Road • Next to JW Marriott Mumbai
+                </p>
+                <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-obsidian leading-[1.05] mb-6 font-medium">
+                    Bespoke Smile Design.<br>
+                    <span class="italic font-light">Precision</span> Aesthetic Dentistry.
+                </h1>
+                <p class="text-obsidian/70 text-base md:text-lg leading-relaxed mb-10 max-w-2xl">
+                    Led by renowned Smile Designer Dr. Ravi R Pandey—combining cosmetic artistry, laser dentistry, and painless dental implants in an intimate Juhu studio.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/919136967878?text=Hello%20Wise%20Dentist%20Juhu%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" class="btn-primary text-center flex items-center justify-center gap-3">
+                        <i data-lucide="message-circle" class="w-4 h-4 stroke-[1.5]"></i> Book via WhatsApp
+                    </a>
+                    <a href="tel:+919136967878" class="btn-outline text-center flex items-center justify-center gap-3">
+                        <i data-lucide="phone" class="w-4 h-4 stroke-[1.5]"></i> Call +91 91369 67878
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust Bar -->
+        <div class="relative z-10 w-full mt-16 md:mt-24 bg-alabaster border-t border-gold/20">
+            <div class="max-w-[1400px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-px bg-gold/20 border-x border-b border-gold/20">
+                <div class="bg-alabaster py-8 px-4 text-center reveal">
+                    <p class="font-serif text-2xl text-obsidian mb-1">5.0 <span class="text-gold text-sm">★</span></p>
+                    <p class="text-[9px] md:text-[10px] uppercase tracking-widest text-obsidian/60 font-medium">Google Rating (110+ Reviews)</p>
+                </div>
+                <div class="bg-alabaster py-8 px-4 text-center reveal delay-100">
+                    <p class="font-serif text-xl text-obsidian mb-1">Fellowship</p>
+                    <p class="text-[9px] md:text-[10px] uppercase tracking-widest text-obsidian/60 font-medium">Aesthetic & Cosmetic Dentistry</p>
+                </div>
+                <div class="bg-alabaster py-8 px-4 text-center reveal delay-200">
+                    <p class="font-serif text-xl text-obsidian mb-1">Juhu</p>
+                    <p class="text-[9px] md:text-[10px] uppercase tracking-widest text-obsidian/60 font-medium">Next to JW Marriott</p>
+                </div>
+                <div class="bg-alabaster py-8 px-4 text-center reveal delay-300">
+                    <p class="font-serif text-xl text-obsidian mb-1">Painless</p>
+                    <p class="text-[9px] md:text-[10px] uppercase tracking-widest text-obsidian/60 font-medium">Laser Precision</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SIGNATURE TREATMENTS -->
+    <section id="treatments" class="py-24 bg-stoneWarm">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16 reveal">
+                <p class="text-gold font-semibold text-[10px] uppercase tracking-[0.25em] mb-4">Aesthetic & Restorative Care</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-obsidian font-medium">Tailored Dentistry Crafted Around Your Smile</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-gold/20 border border-gold/20">
+                <!-- Card 1 -->
+                <div class="bg-stoneWarm p-10 group hover:bg-alabaster transition-colors duration-500 reveal">
+                    <i data-lucide="smile" class="w-8 h-8 text-gold mb-8 stroke-[1.2] group-hover:scale-110 transition-transform duration-500 origin-left"></i>
+                    <h3 class="font-serif text-2xl text-obsidian mb-4 font-medium">Cosmetic Smile Designing</h3>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">Custom digital smile makeovers, natural-looking veneers, and aesthetic refinements tailored to your facial symmetry.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-stoneWarm p-10 group hover:bg-alabaster transition-colors duration-500 reveal delay-100">
+                    <i data-lucide="anchor" class="w-8 h-8 text-gold mb-8 stroke-[1.2] group-hover:scale-110 transition-transform duration-500 origin-left"></i>
+                    <h3 class="font-serif text-2xl text-obsidian mb-4 font-medium">Dental Implants & Rehabilitation</h3>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">Permanent, biocompatible tooth replacement engineered for natural look, strength, and long-term comfort.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-stoneWarm p-10 group hover:bg-alabaster transition-colors duration-500 reveal delay-200">
+                    <i data-lucide="zap" class="w-8 h-8 text-gold mb-8 stroke-[1.2] group-hover:scale-110 transition-transform duration-500 origin-left"></i>
+                    <h3 class="font-serif text-2xl text-obsidian mb-4 font-medium">Laser Dentistry</h3>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">Minimally invasive, virtually painless modern laser treatments designed for faster healing and pinpoint precision.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-stoneWarm p-10 group hover:bg-alabaster transition-colors duration-500 reveal">
+                    <i data-lucide="gem" class="w-8 h-8 text-gold mb-8 stroke-[1.2] group-hover:scale-110 transition-transform duration-500 origin-left"></i>
+                    <h3 class="font-serif text-2xl text-obsidian mb-4 font-medium">Ceramic Crowns & Bridges</h3>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">High-translucency, metal-free ceramic restorations crafted to blend seamlessly with natural enamel.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="bg-stoneWarm p-10 group hover:bg-alabaster transition-colors duration-500 reveal delay-100">
+                    <i data-lucide="align-center" class="w-8 h-8 text-gold mb-8 stroke-[1.2] group-hover:scale-110 transition-transform duration-500 origin-left"></i>
+                    <h3 class="font-serif text-2xl text-obsidian mb-4 font-medium">Orthodontic Alignment</h3>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">Discreet teeth straightening and clear alignment options for working professionals, actors, and teens.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="bg-stoneWarm p-10 group hover:bg-alabaster transition-colors duration-500 reveal delay-200">
+                    <i data-lucide="sparkles" class="w-8 h-8 text-gold mb-8 stroke-[1.2] group-hover:scale-110 transition-transform duration-500 origin-left"></i>
+                    <h3 class="font-serif text-2xl text-obsidian mb-4 font-medium">Painless RCT & Composite Bonding</h3>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">Gentle single-sitting root canal therapy and artistic composite bonding to restore natural teeth effortlessly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MEET THE SMILE DESIGNER -->
+    <section id="doctor" class="py-24 bg-alabaster overflow-hidden">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                
+                <!-- Editorial Visual (No stock doctors) -->
+                <div class="relative reveal">
+                    <div class="absolute -inset-4 border border-gold/40 z-0 translate-x-4 translate-y-4 hidden md:block"></div>
+                    <div class="relative z-10 aspect-[4/5] overflow-hidden bg-stoneWarm">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1200" alt="Calm Studio Ambiance" class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700">
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="reveal delay-200">
+                    <p class="text-gold font-semibold text-[10px] uppercase tracking-[0.25em] mb-4">Founder & Lead Dentist</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-obsidian mb-6 font-medium">Dr. Ravi R Pandey <span class="italic font-light text-gold block md:inline">— Smile Designer</span></h2>
+                    
+                    <div class="inline-block border border-gold/40 px-4 py-2 mb-8">
+                        <span class="text-[10px] uppercase tracking-widest text-obsidian/80 font-medium">BDS (RGUHS) • Fellowship in Aesthetic & Cosmetic Dentistry</span>
+                    </div>
+
+                    <p class="text-obsidian/70 leading-relaxed mb-8">
+                        Recognized for excellence in aesthetic and cosmetic dentistry, Dr. Ravi R Pandey founded Wise Dentist with a singular focus: elevating dental visits into calm, transparent, artistry-driven experiences. Trusted by Juhu patients for his gentle approach, honest counselling, and meticulous eye for natural-looking smiles.
+                    </p>
+
+                    <blockquote class="font-serif italic text-2xl text-obsidian border-l-2 border-gold pl-6 mb-10 leading-snug">
+                        "A great smile never looks artificial—it restores confidence quietly, comfortably, and effortlessly."
+                    </blockquote>
+
+                    <!-- Pillars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10 border-t border-gold/20 pt-8">
+                        <div class="flex flex-col items-start gap-3">
+                            <i data-lucide="pen-tool" class="w-5 h-5 text-gold stroke-[1.2]"></i>
+                            <span class="text-[10px] uppercase tracking-widest font-semibold">Bespoke Smile Artistry</span>
+                        </div>
+                        <div class="flex flex-col items-start gap-3">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-gold stroke-[1.2]"></i>
+                            <span class="text-[10px] uppercase tracking-widest font-semibold">Strict Clinical Hygiene</span>
+                        </div>
+                        <div class="flex flex-col items-start gap-3">
+                            <i data-lucide="feather" class="w-5 h-5 text-gold stroke-[1.2]"></i>
+                            <span class="text-[10px] uppercase tracking-widest font-semibold">Calm, Painless Care</span>
+                        </div>
+                    </div>
+
+                    <a href="https://instagram.com/drravipandey.wisedentist" target="_blank" class="inline-flex items-center gap-3 text-xs uppercase tracking-widest text-obsidian hover:text-gold transition-colors group font-medium">
+                        <i data-lucide="instagram" class="w-4 h-4 stroke-[1.5]"></i>
+                        <span class="border-b border-obsidian/20 group-hover:border-gold pb-1">Follow Dr. Ravi on Instagram</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PATIENT STORIES -->
+    <section id="reviews" class="py-24 bg-stoneWarm border-t border-gold/10">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16 reveal">
+                <p class="text-gold font-semibold text-[10px] uppercase tracking-[0.25em] mb-4">Verified Patient Experiences</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-obsidian mb-6 font-medium">Rated 5.0 Stars in Juhu</h2>
+                <div class="inline-flex items-center gap-2 bg-alabaster border border-gold/30 px-4 py-2">
+                    <span class="text-gold text-sm tracking-widest">★★★★★</span>
+                    <span class="text-[10px] uppercase tracking-widest text-obsidian/70 font-medium">5.0 Verified on Google (110+ Reviews)</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-alabaster p-10 border border-gold/20 reveal hover:shadow-[0_20px_40px_rgba(20,24,26,0.03)] transition-shadow duration-500 flex flex-col justify-between">
+                    <div>
+                        <i data-lucide="quote" class="w-6 h-6 text-gold/40 mb-6 stroke-[1]"></i>
+                        <p class="font-serif text-xl italic text-obsidian/80 leading-relaxed mb-8">"Spotless, hygienic clinic right next to JW Marriott. Dr. Ravi Pandey explained every step clearly and made the entire treatment completely painless."</p>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest text-gold font-semibold">— Verified Patient, Juhu</p>
+                </div>
+                <div class="bg-alabaster p-10 border border-gold/20 reveal delay-100 hover:shadow-[0_20px_40px_rgba(20,24,26,0.03)] transition-shadow duration-500 flex flex-col justify-between">
+                    <div>
+                        <i data-lucide="quote" class="w-6 h-6 text-gold/40 mb-6 stroke-[1]"></i>
+                        <p class="font-serif text-xl italic text-obsidian/80 leading-relaxed mb-8">"Warm, attentive staff and zero rush. Easily the most comfortable dental experience I've had in Mumbai—from consultation to final smile results."</p>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest text-gold font-semibold">— Verified Patient, Mumbai</p>
+                </div>
+                <div class="bg-alabaster p-10 border border-gold/20 reveal delay-200 hover:shadow-[0_20px_40px_rgba(20,24,26,0.03)] transition-shadow duration-500 flex flex-col justify-between">
+                    <div>
+                        <i data-lucide="quote" class="w-6 h-6 text-gold/40 mb-6 stroke-[1]"></i>
+                        <p class="font-serif text-xl italic text-obsidian/80 leading-relaxed mb-8">"Highly organized team and genuinely skilled doctors. They put anxious patients at ease immediately and deliver super natural results."</p>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest text-gold font-semibold">— Verified Patient, Vile Parle West</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. VISIT US & DIRECT BOOKING -->
+    <section id="visit" class="py-24 bg-alabaster">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
+                
+                <!-- Clinic Details -->
+                <div class="reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl text-obsidian mb-10 font-medium">Visit Wise Dentist <span class="italic font-light text-gold">— Juhu</span></h2>
+                    
+                    <div class="space-y-8 mb-12">
+                        <div class="flex gap-5">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold shrink-0 mt-1 stroke-[1.2]"></i>
+                            <div>
+                                <h4 class="text-[10px] uppercase tracking-widest text-obsidian/50 mb-2 font-semibold">Location</h4>
+                                <p class="text-obsidian leading-relaxed">01, Udadhi Tarang Cottages,<br>Next to JW Marriott Mumbai Juhu,<br>Juhu Tara Road, Juhu, Mumbai 400049</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <i data-lucide="clock" class="w-5 h-5 text-gold shrink-0 mt-1 stroke-[1.2]"></i>
+                            <div>
+                                <h4 class="text-[10px] uppercase tracking-widest text-obsidian/50 mb-2 font-semibold">Clinic Hours</h4>
+                                <p class="text-obsidian">Monday – Saturday: 11:00 AM – 8:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <i data-lucide="phone" class="w-5 h-5 text-gold shrink-0 mt-1 stroke-[1.2]"></i>
+                            <div>
+                                <h4 class="text-[10px] uppercase tracking-widest text-obsidian/50 mb-2 font-semibold">Phone & WhatsApp</h4>
+                                <a href="tel:+919136967878" class="text-obsidian hover:text-gold transition-colors">+91 91369 67878</a>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <i data-lucide="instagram" class="w-5 h-5 text-gold shrink-0 mt-1 stroke-[1.2]"></i>
+                            <div>
+                                <h4 class="text-[10px] uppercase tracking-widest text-obsidian/50 mb-2 font-semibold">Instagram</h4>
+                                <a href="https://instagram.com/drravipandey.wisedentist" target="_blank" class="text-obsidian hover:text-gold transition-colors">@drravipandey.wisedentist</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://wa.me/919136967878" target="_blank" class="btn-primary text-center flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4 stroke-[1.5]"></i> Chat on WhatsApp
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Wise+Dentist+Juhu+Udadhi+Tarang+Cottages+Juhu+Tara+Road+Mumbai" target="_blank" class="btn-outline text-center flex items-center justify-center gap-2">
+                            <i data-lucide="navigation" class="w-4 h-4 stroke-[1.5]"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Booking Form -->
+                <div class="bg-white p-8 md:p-12 border border-gold/30 shadow-[0_20px_50px_rgba(20,24,26,0.04)] reveal delay-200 relative">
+                    <div class="absolute top-0 left-0 w-12 h-[2px] bg-gold"></div>
+                    <h3 class="font-serif text-3xl text-obsidian mb-2 font-medium">Request a Consultation</h3>
+                    <p class="text-obsidian/60 text-sm mb-8">Complete the form below to send a pre-filled booking request directly to our WhatsApp.</p>
+
+                    <form id="booking-form" class="space-y-6">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-widest text-obsidian/50 mb-1 font-semibold">Full Name</label>
+                            <input type="text" id="name" required class="lux-input" placeholder="Enter your name">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-widest text-obsidian/50 mb-1 font-semibold">Phone Number</label>
+                            <input type="tel" id="phone" required class="lux-input" placeholder="+91">
+                        </div>
+                        <div class="relative">
+                            <label class="block text-[10px] uppercase tracking-widest text-obsidian/50 mb-1 font-semibold">Treatment Interested In</label>
+                            <select id="treatment" required class="lux-select text-obsidian/80">
+                                <option value="" disabled selected>Select a treatment</option>
+                                <option value="Smile Designing">Smile Designing</option>
+                                <option value="Dental Implants">Dental Implants</option>
+                                <option value="Laser Dentistry">Laser Dentistry</option>
+                                <option value="Ceramic Crowns">Ceramic Crowns</option>
+                                <option value="Orthodontics">Orthodontics</option>
+                                <option value="Routine Check-Up">Routine Check-Up</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-obsidian/40 absolute right-0 bottom-3 pointer-events-none stroke-[1.5]"></i>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-widest text-obsidian/50 mb-1 font-semibold">Preferred Time Slot</label>
+                            <input type="text" id="time" required class="lux-input" placeholder="e.g. Tomorrow 4 PM, Weekend Morning">
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-primary mt-4 flex items-center justify-center gap-3 group">
+                            Send Request via WhatsApp 
+                            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.5] group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-obsidian text-alabaster py-16 border-t border-gold/20">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-2">
+                    <span class="font-serif text-3xl tracking-wide block mb-2 font-medium">WISE DENTIST</span>
+                    <span class="text-[9px] tracking-[0.3em] text-gold uppercase font-semibold">Juhu • Bespoke Smile Studio</span>
+                </div>
+                <div>
+                    <h4 class="text-[10px] uppercase tracking-widest text-gold mb-6 font-semibold">Contact</h4>
+                    <p class="text-sm text-alabaster/70 leading-relaxed mb-4">
+                        01, Udadhi Tarang Cottages,<br>Juhu Tara Road, Mumbai 400049
+                    </p>
+                    <a href="tel:+919136967878" class="text-sm text-alabaster/70 hover:text-gold transition-colors">+91 91369 67878</a>
+                </div>
+                <div>
+                    <h4 class="text-[10px] uppercase tracking-widest text-gold mb-6 font-semibold">Connect</h4>
+                    <a href="https://instagram.com/drravipandey.wisedentist" target="_blank" class="text-sm text-alabaster/70 hover:text-gold transition-colors flex items-center gap-2">
+                        <i data-lucide="instagram" class="w-4 h-4 stroke-[1.5]"></i> @drravipandey.wisedentist
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-alabaster/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-[10px] uppercase tracking-widest text-alabaster/40 font-medium">© 2026 Wise Dentist - Juhu. All rights reserved.</p>
+                <p class="text-[10px] uppercase tracking-widest text-alabaster/40 font-medium">Artistry • Precision • Care</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE STICKY BAR -->
+    <div class="fixed bottom-0 left-0 w-full md:hidden flex z-40 bg-alabaster border-t border-gold/30 shadow-[0_-10px_30px_rgba(0,0,0,0.06)] h-16">
+        <a href="tel:+919136967878" class="w-1/2 flex items-center justify-center gap-2 text-obsidian border-r border-gold/20 uppercase tracking-widest text-[10px] font-semibold active:bg-stoneWarm transition-colors">
+            <i data-lucide="phone" class="w-4 h-4 text-gold stroke-[1.5]"></i> Call Clinic
+        </a>
+        <a href="https://wa.me/919136967878?text=Hello%20Wise%20Dentist%20Juhu%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" class="w-1/2 flex items-center justify-center gap-2 bg-obsidian text-alabaster uppercase tracking-widest text-[10px] font-semibold active:bg-gold active:text-obsidian transition-colors group">
+            <i data-lucide="message-circle" class="w-4 h-4 text-gold group-active:text-obsidian stroke-[1.5]"></i> WhatsApp Book
+        </a>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+        
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // Intersection Observer for Smooth Reveals
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar Solidify on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-[0_10px_30px_rgba(20,24,26,0.05)]', 'bg-alabaster');
+                navbar.classList.remove('bg-alabaster/90');
+            } else {
+                navbar.classList.remove('shadow-[0_10px_30px_rgba(20,24,26,0.05)]', 'bg-alabaster');
+                navbar.classList.add('bg-alabaster/90');
+            }
+        });
+
+        // Dynamic WhatsApp Form Submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const treatment = document.getElementById('treatment').value;
+            const time = document.getElementById('time').value.trim();
+
+            const message = `Hello Wise Dentist Juhu,%0A%0A*New Consultation Request*%0A%0A👤 *Name:* ${name}%0A📞 *Phone:* ${phone}%0A🦷 *Treatment:* ${treatment}%0A⏰ *Preferred Time:* ${time}%0A%0AI look forward to hearing from you.`;
+            const whatsappUrl = `https://wa.me/919136967878?text=${message}`;
+            
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
